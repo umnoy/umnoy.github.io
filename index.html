@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivan Kozlov — Computer Vision Engineer</title>
+  <meta name="description" content="Computer Vision / ML Engineer with 3+ years shipping production CV systems in retail and logistics: detection, OCR, tracking, metric learning, VLM fine-tuning, TensorRT/Triton inference.">
+  <meta property="og:title" content="Ivan Kozlov — Computer Vision Engineer">
+  <meta property="og:description" content="Production computer vision for retail and logistics. VLM · PyTorch · TensorRT · Triton.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-soft: #12151a;
+      --card: #161a20;
+      --border: #242a33;
+      --text: #e6e9ee;
+      --muted: #9aa3af;
+      --accent: #4ade80;
+      --accent-dim: rgba(74, 222, 128, 0.12);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fafaf9;
+        --bg-soft: #f2f2f0;
+        --card: #ffffff;
+        --border: #e4e4e0;
+        --text: #16181c;
+        --muted: #5b6370;
+        --accent: #15803d;
+        --accent-dim: rgba(21, 128, 61, 0.09);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    .logo { font-family: var(--mono); font-weight: 500; font-size: 14px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .15s; }
+    nav ul a:hover { color: var(--text); }
+
+    /* Hero */
+    header.hero { padding: 96px 0 72px; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 13px; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim); }
+    h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+    h1 .role { color: var(--muted); font-weight: 600; display: block; }
+    .lead { margin-top: 24px; max-width: 640px; font-size: 18px; color: var(--muted); }
+    .lead strong { color: var(--text); font-weight: 600; }
+    .cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      text-decoration: none; border: 1px solid var(--border); transition: all .15s;
+    }
+    .btn:hover { border-color: var(--muted); }
+    .btn.primary { background: var(--accent); color: #06210f; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    .stats { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .stat { background: var(--card); padding: 20px; }
+    .stat b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-label { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 32px; }
+
+    /* Experience */
+    .job { margin-bottom: 56px; }
+    .job:last-child { margin-bottom: 0; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+    .job-head h3 { font-size: 20px; }
+    .job-head h3 .company { color: var(--accent); }
+    .period { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .job-desc { color: var(--muted); margin: 8px 0 24px; }
+
+    .projects { display: grid; gap: 16px; }
+    .project {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; transition: border-color .15s;
+    }
+    .project:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .project h4 { font-size: 16px; margin-bottom: 4px; }
+    .project .tech { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .metric {
+      font-size: 13px; padding: 4px 10px; border-radius: 6px;
+      background: var(--accent-dim); color: var(--accent); font-weight: 500;
+    }
+    .project p { font-size: 15px; color: var(--muted); }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; font-size: 13px; color: var(--muted); font-family: var(--mono); list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+ "; color: var(--accent); }
+    details[open] summary::before { content: "− "; }
+    details p { margin-top: 8px; }
+
+    .stack-line { margin-top: 20px; font-size: 13px; color: var(--muted); }
+    .stack-line b { color: var(--text); font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: 180px 1fr; gap: 20px 32px; }
+    .skills dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 13px; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+    }
+    .tag.key { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .contact-card {
+      display: block; text-decoration: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px; transition: border-color .15s;
+    }
+    .contact-card:hover { border-color: var(--accent); }
+    .contact-card small { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .contact-card span { font-weight: 500; }
+
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+      header.hero { padding: 64px 0 48px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .skills { grid-template-columns: 1fr; gap: 8px; }
+      .skills dd { margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Ivan<span>.</span>Kozlov</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Open to new opportunities</div>
+    <h1>Ivan Kozlob<span class="role">Computer Vision / ML Engineer</span></h1>
+    <p class="lead">
+      <strong>3+ years</strong> shipping production CV systems in <strong>retail and logistics</strong>: from detection, OCR and tracking to metric learning and VLM fine-tuning. I cover the full cycle, from data labeling and synthetic data to optimized inference (<strong>TensorRT, Triton, OpenVINO</strong>) and deployment.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:iakozlovv@gmail.com">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/kozlov-ivannn/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/umnoy" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="Resume.pdf" target="_blank" rel="noopener">Download CV</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>8</b><span>CV systems in production</span></div>
+      <div class="stat"><b>−23%</b><span>damage claim payouts</span></div>
+      <div class="stat"><b>87%</b><span>VLM accuracy vs 74% baseline</span></div>
+      <div class="stat"><b>+6 pp</b><span>truck utilization</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-label">// experience</div>
+    <h2>Where I've shipped</h2>
+
+    <!-- Job 1 -->
+    <div class="job">
+      <div class="job-head">
+        <h3>Computer Vision Engineer · <span class="company">BLines</span></h3>
+        <span class="period">Oct 2024 — Present</span>
+      </div>
+      <p class="job-desc">Transport &amp; logistics company, CV team. Damage detection, parcel counting, unlabeled cargo matching, truck fill-level estimation, and a VLM for damage claim review.</p>
+
+      <div class="projects">
+        <article class="project">
+          <h4>VLM assistant for damage claim review</h4>
+          <div class="tech">Qwen3-VL-8B · LoRA · vLLM · Kafka · FastAPI · ClickHouse</div>
+          <div class="metrics">
+            <span class="metric">87% vs 74% (zero-shot 32B)</span>
+            <span class="metric">Review time 25 → 11 min</span>
+          </div>
+          <p>Fine-tuned a VLM to identify the damage stage from claim photos and context, outperforming a 4× larger zero-shot model.</p>
+          <details>
+            <summary>architecture</summary>
+            <p>Served with vLLM on an A100 40GB node in Kubernetes (bf16, LoRA merged into weights). Processing is async: new claims arrive from CRM via Kafka, a FastAPI service builds the context, calls the model and a validator, and writes a draft into the claim card in 20–40 s. Inputs, outputs and final decisions are logged to ClickHouse to monitor draft acceptance and collect data for the next fine-tuning round.</p>
+          </details>
+        </article>
+
+        <article class="project">
+          <h4>Packaging damage detection at intake</h4>
+          <div class="tech">YOLO11m · SDXL inpainting · Triton · TensorRT</div>
+          <div class="metrics">
+            <span class="metric">Claim payouts −23% per 1,000 parcels</span>
+          </div>
+          <p>Detection model trained with synthetic damage generated via SDXL inpainting to cover rare defect types.</p>
+        </article>
+
+        <article class="project">
+          <h4>Video-based parcel counting at loading</h4>
+          <div class="tech">YOLO11s · ByteTrack · Edge · Kafka</div>
+          <div class="metrics">
+            <span class="metric">96.4% exact count match</span>
+            <span class="metric">Shortages 4.1 → 1.6 per 10K</span>
+          </div>
+          <p>Tracking-based counting with line-crossing events reconciled against trip scan data.</p>
+          <details>
+            <summary>architecture</summary>
+            <p>Deployed on terminal edge servers. Line-crossing events go to Kafka and are reconciled with trip scan data, so shift leads see mismatches with a video clip on a tablet before the truck is closed.</p>
+          </details>
+        </article>
+
+        <article class="project">
+          <h4>Unlabeled cargo matching from photos</h4>
+          <div class="tech">DINOv2 · FAISS · Contrastive fine-tuning</div>
+          <div class="metrics">
+            <span class="metric">Top-5 accuracy 86% vs 41% (CLIP)</span>
+            <span class="metric">Identified within 7 days 38% → 71%</span>
+          </div>
+          <p>Image retrieval system that matches lost, unlabeled cargo to open shipments.</p>
+        </article>
+
+        <article class="project">
+          <h4>Truck fill-level estimation</h4>
+          <div class="tech">YOLO11-seg · Homography · TensorRT · NVIDIA A2</div>
+          <div class="metrics">
+            <span class="metric">4.8 pp error vs 13 pp baseline</span>
+            <span class="metric">Utilization 71% → 77%</span>
+          </div>
+          <p>Estimates trailer fill level from the dock camera facing the trailer.</p>
+          <details>
+            <summary>architecture</summary>
+            <p>Runs in TensorRT on the same terminal edge servers (NVIDIA A2) as parcel counting, sampling the dock camera RTSP stream every 30 s while the gate is open. Fill-level estimates go to Kafka and on to the trip planning system; per-load homography and gate calibration are stored in PostgreSQL.</p>
+          </details>
+        </article>
+      </div>
+
+      <p class="stack-line"><b>Stack:</b> Python, PyTorch, Ultralytics YOLO11, ByteTrack, DINOv2, SAM, timm, FAISS, OpenCV, Albumentations, diffusers, SDXL Inpainting, Qwen3-VL, PEFT, vLLM, TensorRT, Triton Inference Server, ONNX, FastAPI, Kafka, PostgreSQL, ClickHouse, Ceph S3, CVAT, MLflow, DVC, Docker, Kubernetes, GitLab CI, Prometheus, Grafana</p>
+    </div>
+
+    <!-- Job 2 -->
+    <div class="job">
+      <div class="job-head">
+        <h3>ML Engineer · <span class="company">7/11</span></h3>
+        <span class="period">Sep 2023 — Oct 2024</span>
+      </div>
+      <p class="job-desc">Hypermarket chain, CV team. Price tag recognition and reconciliation, shelf gap detection, and weighed-produce recognition at self-checkout.</p>
+
+      <div class="projects">
+        <article class="project">
+          <h4>Price tag recognition &amp; ERP reconciliation</h4>
+          <div class="tech">YOLOv8 · PaddleOCR · FastAPI</div>
+          <div class="metrics">
+            <span class="metric">97.8% price accuracy</span>
+            <span class="metric">Mismatches 3.1% → 0.9%</span>
+            <span class="metric">Weekly checks 30 → 9 person-hours</span>
+          </div>
+          <p>Reads price tags from shelf photos and reconciles them against ERP prices.</p>
+        </article>
+
+        <article class="project">
+          <h4>Shelf gap detection linked to SKUs</h4>
+          <div class="tech">YOLOv8m · Price tag linking · Backroom stock</div>
+          <div class="metrics">
+            <span class="metric">Empty shelves w/ stock 6.8% → 3.9%</span>
+            <span class="metric">Pilot-category sales +1.1%</span>
+          </div>
+          <p>Detects empty shelf slots and maps them to SKUs via price tags and backroom stock data.</p>
+        </article>
+
+        <article class="project">
+          <h4>Weighed-produce recognition at self-checkout</h4>
+          <div class="tech">ConvNeXt-Tiny · ArcFace · OpenVINO</div>
+          <div class="metrics">
+            <span class="metric">Wrong-item selection 2.3% → 0.6%</span>
+            <span class="metric">−4 s per weighing</span>
+          </div>
+          <p>Metric-learning model that suggests the right produce item on the checkout scale.</p>
+        </article>
+      </div>
+
+      <p class="stack-line"><b>Stack:</b> Python, PyTorch, Ultralytics YOLOv8, PaddleOCR, timm, OpenCV, Albumentations, ONNX Runtime, OpenVINO, FastAPI, Celery, RabbitMQ, PostgreSQL, MinIO, CVAT, DVC, ClearML, Docker, GitLab CI</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">// skills</div>
+    <h2>Toolbox</h2>
+    <dl class="skills">
+      <dt>Programming</dt>
+      <dd class="tags"><span class="tag key">Python</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">Bash</span></dd>
+
+      <dt>DL / CV</dt>
+      <dd class="tags"><span class="tag key">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">PEFT</span><span class="tag">diffusers</span><span class="tag key">Ultralytics YOLO</span><span class="tag">OpenCV</span><span class="tag">timm</span><span class="tag">torchvision</span><span class="tag">Albumentations</span><span class="tag">PaddleOCR</span><span class="tag">FAISS</span><span class="tag">SAM</span><span class="tag">DINOv2</span></dd>
+
+      <dt>Inference</dt>
+      <dd class="tags"><span class="tag key">TensorRT</span><span class="tag key">Triton</span><span class="tag">ONNX Runtime</span><span class="tag">OpenVINO</span><span class="tag">vLLM</span></dd>
+
+      <dt>MLOps</dt>
+      <dd class="tags"><span class="tag">MLflow</span><span class="tag">ClearML</span><span class="tag">DVC</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitLab CI</span><span class="tag">Git</span><span class="tag">Linux</span></dd>
+
+      <dt>Backend / Infra</dt>
+      <dd class="tags"><span class="tag">FastAPI</span><span class="tag">Celery</span><span class="tag">RabbitMQ</span><span class="tag">Kafka</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">CVAT</span></dd>
+
+      <dt>Data</dt>
+      <dd class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">PostgreSQL</span><span class="tag">ClickHouse</span></dd>
+
+      <dt>Competencies</dt>
+      <dd class="tags"><span class="tag key">Detection</span><span class="tag">Segmentation</span><span class="tag">Tracking</span><span class="tag">OCR</span><span class="tag">Image Retrieval</span><span class="tag">Metric Learning</span><span class="tag">Synthetic Data</span><span class="tag key">VLM fine-tuning (LoRA)</span><span class="tag">Classic ML</span><span class="tag">ML System Design</span><span class="tag">Quantization</span><span class="tag">A/B Testing</span></dd>
+
+      <dt>Languages</dt>
+      <dd class="tags"><span class="tag">English (C1)</span><span class="tag">Russian (Native)</span><span class="tag">German (A1)</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label">// contact</div>
+    <h2>Let's talk</h2>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:iakozlovv@gmail.com"><small>email</small><span>iakozlovv@gmail.com</span></a>
+      <a class="contact-card" href="https://www.linkedin.com/in/kozlov-ivannn/" target="_blank" rel="noopener"><small>linkedin</small><span>/in/kozlov-ivannn</span></a>
+      <a class="contact-card" href="https://github.com/umnoy" target="_blank" rel="noopener"><small>github</small><span>@umnoy</span></a>
+      <a class="contact-card" href="https://t.me/n0t0rio" target="_blank" rel="noopener"><small>telegram</small><span>@n0t0rio</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Ivan Kozlov · Built with plain HTML &amp; CSS, hosted on GitHub Pages</div>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
